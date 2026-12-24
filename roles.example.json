@@ -1,0 +1,7 @@
+{
+  "orchestrator": "a strong model with a long context, talking to you",
+  "griller": "the orchestrator, or a second model that likes to argue",
+  "researcher": "several cheap, fast subagents in parallel",
+  "skeptic": "a different model from the researchers",
+  "synthesizer": "a model that writes well"
+}

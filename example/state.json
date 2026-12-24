@@ -1,0 +1,610 @@
+{
+ "version": 1,
+ "rev": 60,
+ "turns": {
+  "T1": {
+   "text": "Does posting at night raise saves on short videos?",
+   "rev": 0
+  },
+  "T2": {
+   "text": "Night means between 22:00 and 04:00 where the viewer lives. A save is a viewer pressing the bookmark button. Short is under sixty seconds.",
+   "rev": 2
+  },
+  "T3": {
+   "text": "These are plain: posting, raise, videos",
+   "rev": 6
+  },
+  "T4": {
+   "text": "large accounts means accounts with over 100,000 followers",
+   "rev": 15
+  },
+  "T5": {
+   "text": "small accounts means accounts with under 10,000 followers",
+   "rev": 17
+  },
+  "T6": {
+   "text": "These are plain: avoid, brings, caption, change, hour, language, lose, twice, uploading, viewers, watch",
+   "rev": 19
+  }
+ },
+ "questions": {
+  "Q1": {
+   "text": "Does posting at night raise saves on short videos?",
+   "parent": null,
+   "why": "the main question",
+   "rev": 8,
+   "history": [],
+   "grill": {
+    "print": "aada9b1303b35076",
+    "rev": 8,
+    "objection": "Someone could say this was never a real question",
+    "premises": [],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   }
+  },
+  "Q2": {
+   "text": "Do viewers watch short videos at night?",
+   "parent": "Q1",
+   "rev": 43,
+   "history": [],
+   "why": "a part of the main question",
+   "grill": {
+    "print": "85218040987ea6b4",
+    "rev": 21,
+    "objection": "Someone could say this was never a real question",
+    "premises": [],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   },
+   "answer": {
+    "text": "Viewers watch short videos at night, but no single hour stands out: saves were spread evenly from 22:00 to 04:00 in this invented sample.",
+    "rev": 43,
+    "level": "measured",
+    "rests_on": [
+     "C1"
+    ]
+   }
+  },
+  "Q3": {
+   "text": "Which hour of the night brings the most saves?",
+   "parent": "Q1",
+   "rev": 22,
+   "history": [],
+   "why": "a part of the main question",
+   "grill": {
+    "print": "7b91119c3c903fa2",
+    "rev": 22,
+    "objection": "Someone could say this was never a real question",
+    "premises": [
+     {
+      "text": "some hours of the night bring saves",
+      "result": "holds",
+      "why": "seen in the pilot data already"
+     }
+    ],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   }
+  },
+  "Q4": {
+   "text": "Does the caption language change saves?",
+   "parent": "Q1",
+   "rev": 56,
+   "history": [],
+   "why": "a part of the main question",
+   "grill": {
+    "print": "61f76fe7e91d0f3e",
+    "rev": 23,
+    "objection": "Someone could say this was never a real question",
+    "premises": [],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   },
+   "answer": {
+    "text": "A reposted video in a second language gained saves, and the repost itself explains most of the gain.",
+    "rev": 56,
+    "level": "measured",
+    "rests_on": [
+     "C1"
+    ]
+   }
+  },
+  "Q5": {
+   "text": "Do small accounts lose saves at night?",
+   "parent": "Q1",
+   "rev": 50,
+   "history": [],
+   "why": "a part of the main question",
+   "grill": {
+    "print": "44d78a499b0c239d",
+    "rev": 24,
+    "objection": "Someone could say this was never a real question",
+    "premises": [],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   },
+   "answer": {
+    "text": "Large accounts posted at night as often as by day, and small accounts kept their saves.",
+    "rev": 50,
+    "level": "measured",
+    "rests_on": [
+     "C1"
+    ]
+   }
+  },
+  "Q6": {
+   "text": "Why do large accounts avoid posting at night?",
+   "parent": "Q1",
+   "rev": 25,
+   "history": [],
+   "why": "a part of the main question",
+   "grill": {
+    "print": "65703e78f774c97d",
+    "rev": 25,
+    "objection": "Someone could say this was never a real question",
+    "premises": [
+     {
+      "text": "large accounts avoid posting at night",
+      "result": "holds",
+      "why": "seen in the pilot data already"
+     }
+    ],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   }
+  },
+  "Q7": {
+   "text": "Does uploading a video twice raise saves?",
+   "parent": "Q1",
+   "rev": 26,
+   "history": [],
+   "why": "a part of the main question",
+   "grill": {
+    "print": "f585aeaa26627f3d",
+    "rev": 26,
+    "objection": "Someone could say this was never a real question",
+    "premises": [],
+    "category": {
+     "result": "holds",
+     "why": "the thing can have this property"
+    },
+    "answerable": {
+     "result": "holds",
+     "why": "a count of posts would show it",
+     "answers": [
+      "yes",
+      "no"
+     ]
+    }
+   }
+  }
+ },
+ "definitions": [
+  {
+   "term": "short",
+   "means": "under sixty seconds",
+   "for": [],
+   "turn": "T2",
+   "rev": 3
+  },
+  {
+   "term": "night",
+   "means": "between 22:00 and 04:00 where the viewer lives",
+   "for": [],
+   "turn": "T2",
+   "rev": 4
+  },
+  {
+   "term": "saves",
+   "means": "a viewer pressing the bookmark button",
+   "for": [],
+   "turn": "T2",
+   "rev": 5
+  },
+  {
+   "term": "large accounts",
+   "means": "accounts with over 100,000 followers",
+   "for": [],
+   "turn": "T4",
+   "rev": 16
+  },
+  {
+   "term": "small accounts",
+   "means": "accounts with under 10,000 followers",
+   "for": [],
+   "turn": "T5",
+   "rev": 18
+  }
+ ],
+ "plain": [
+  "avoid",
+  "brings",
+  "caption",
+  "change",
+  "hour",
+  "language",
+  "lose",
+  "posting",
+  "raise",
+  "twice",
+  "uploading",
+  "videos",
+  "viewers",
+  "watch"
+ ],
+ "offers": {},
+ "pairs": {
+  "Q2|Q3": {
+   "rel": "needed_by",
+   "why": "without night viewers there is no best hour to find",
+   "rev": 42,
+   "print": "780493f14f267332"
+  },
+  "Q2|Q4": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 28,
+   "print": "50f02d017264c3ec"
+  },
+  "Q2|Q5": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 29,
+   "print": "705a744dca0a1e88"
+  },
+  "Q2|Q6": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 30,
+   "print": "e5e1dbe4a76bdf5b"
+  },
+  "Q2|Q7": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 31,
+   "print": "4b7bafc9fa09f3d2"
+  },
+  "Q3|Q4": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 32,
+   "print": "629f549542fa931f"
+  },
+  "Q3|Q5": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 33,
+   "print": "0002cf682ce7408b"
+  },
+  "Q3|Q6": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 34,
+   "print": "2e891096e90a8569"
+  },
+  "Q3|Q7": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 35,
+   "print": "0b7e41d2ae25a2ef"
+  },
+  "Q4|Q5": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 36,
+   "print": "709d3e00544446f3"
+  },
+  "Q4|Q6": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 37,
+   "print": "5288c351035f903a"
+  },
+  "Q4|Q7": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 38,
+   "print": "20d2aa0eee1af85c"
+  },
+  "Q5|Q6": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 39,
+   "print": "eee0f24134bc5539"
+  },
+  "Q5|Q7": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 40,
+   "print": "43b580c77878ff63"
+  },
+  "Q6|Q7": {
+   "rel": "none",
+   "why": "they ask for different things entirely",
+   "rev": 41,
+   "print": "5dc1646897d5274c"
+  }
+ },
+ "effects": {
+  "Q2>Q3": {
+   "rel": "irrelevant",
+   "why": "with saves spread evenly there is no best hour left to look for",
+   "because": "saves were spread evenly from 22:00 to 04:00",
+   "hits": "Which hour of the night",
+   "still_matters_if": "the spread hid a peak within one country",
+   "print": "54501dd741bd23b8",
+   "rev": 44
+  },
+  "Q2>Q1": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "652aff3e4f20a91d",
+   "rev": 45
+  },
+  "Q2>Q4": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "ce899e6bc1c2bff0",
+   "rev": 46
+  },
+  "Q2>Q5": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "aa399cd7ab937d3c",
+   "rev": 47
+  },
+  "Q2>Q6": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "8435250bbc6960c4",
+   "rev": 48
+  },
+  "Q2>Q7": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "9dac77c4c88f755d",
+   "rev": 49
+  },
+  "Q5>Q6": {
+   "rel": "nonsensical",
+   "why": "it asks why something happens that did not happen",
+   "because": "Large accounts posted at night as often as by day",
+   "hits": "large accounts avoid posting at night",
+   "still_matters_if": "the largest accounts were missing from the sample",
+   "print": "b9de02cb92d986de",
+   "rev": 51
+  },
+  "Q5>Q1": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "054b135036d2884d",
+   "rev": 52
+  },
+  "Q5>Q2": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "4394e1987981d943",
+   "rev": 53
+  },
+  "Q5>Q4": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "c5ebe5b313efcb7f",
+   "rev": 54
+  },
+  "Q5>Q7": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "ff5962ecd7c9185d",
+   "rev": 55
+  },
+  "Q4>Q7": {
+   "rel": "reframes",
+   "why": "a second upload in another language is not the same video",
+   "because": "the repost itself explains most of the gain",
+   "hits": "uploading a video twice",
+   "print": "5032a9ad662275a0",
+   "rev": 57
+  },
+  "Q4>Q1": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "ed75f1d4e9c07869",
+   "rev": 58
+  },
+  "Q4>Q2": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "61fc4f14e4fd9ca7",
+   "rev": 59
+  },
+  "Q4>Q5": {
+   "rel": "none",
+   "why": "it does not touch that at all",
+   "print": "2688b8b1c76f9137",
+   "rev": 60
+  }
+ },
+ "decisions": [],
+ "stopped": null,
+ "notice": "Example on invented data. None of these findings are real.",
+ "log": [
+  {
+   "rev": 1,
+   "did": "opened"
+  },
+  {
+   "rev": 2,
+   "did": "recorded T2"
+  },
+  {
+   "rev": 5,
+   "did": "settled words"
+  },
+  {
+   "rev": 6,
+   "did": "recorded T3"
+  },
+  {
+   "rev": 7,
+   "did": "settled words"
+  },
+  {
+   "rev": 8,
+   "did": "grilled Q1"
+  },
+  {
+   "rev": 14,
+   "did": "added questions"
+  },
+  {
+   "rev": 15,
+   "did": "recorded T4"
+  },
+  {
+   "rev": 16,
+   "did": "settled words"
+  },
+  {
+   "rev": 17,
+   "did": "recorded T5"
+  },
+  {
+   "rev": 18,
+   "did": "settled words"
+  },
+  {
+   "rev": 19,
+   "did": "recorded T6"
+  },
+  {
+   "rev": 20,
+   "did": "settled words"
+  },
+  {
+   "rev": 26,
+   "did": "grilled Q2, Q3, Q4, Q5, Q6, Q7"
+  },
+  {
+   "rev": 31,
+   "did": "compared Q2"
+  },
+  {
+   "rev": 35,
+   "did": "compared Q3"
+  },
+  {
+   "rev": 38,
+   "did": "compared Q4"
+  },
+  {
+   "rev": 40,
+   "did": "compared Q5"
+  },
+  {
+   "rev": 41,
+   "did": "compared Q6"
+  },
+  {
+   "rev": 42,
+   "did": "compared Q2"
+  },
+  {
+   "rev": 43,
+   "did": "answered Q2"
+  },
+  {
+   "rev": 44,
+   "did": "checked the answer to Q2"
+  },
+  {
+   "rev": 49,
+   "did": "checked the answer to Q2"
+  },
+  {
+   "rev": 50,
+   "did": "answered Q5"
+  },
+  {
+   "rev": 51,
+   "did": "checked the answer to Q5"
+  },
+  {
+   "rev": 55,
+   "did": "checked the answer to Q5"
+  },
+  {
+   "rev": 56,
+   "did": "answered Q4"
+  },
+  {
+   "rev": 57,
+   "did": "checked the answer to Q4"
+  },
+  {
+   "rev": 60,
+   "did": "checked the answer to Q4"
+  }
+ ]
+}
