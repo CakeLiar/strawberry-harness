@@ -44,20 +44,44 @@ Nothing disappears. A question that fell stays in the matrix, crossed out, with 
 
 ## Install
 
-You need git and Python 3.9 or later. Nothing else.
+For macOS and Linux. You need git and Python 3.9 or later.
 
+**One line.** Installs it in every app it finds, OpenCode or Claude Code:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/CakeLiar/strawberry-harness/main/install.sh | sh
 ```
+
+**One app only:**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/CakeLiar/strawberry-harness/main/install.sh | sh -s -- opencode
+```
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/CakeLiar/strawberry-harness/main/install.sh | sh -s -- claude
+```
+
+**If you would rather read it first:**
+
+```sh
 git clone https://github.com/CakeLiar/strawberry-harness.git ~/.strawberry-harness
-~/.strawberry-harness/install.sh both     # or: opencode, claude
+~/.strawberry-harness/install.sh both
 ```
 
-Keep the clone: updates are pulled into it, then copied to your agent apps.
+**Uninstall.** Your research is not touched:
+
+```sh
+~/.strawberry-harness/install.sh uninstall
+```
+
+All of them use a clone at `~/.strawberry-harness`. Keep it: updates are pulled into it, then copied to your apps. Running an install line again is safe, and brings you up to date.
 
 Then ask your agent to use `strawberry-matrix`, or drive it by hand:
 
-```
-python3 strawberry-matrix/scripts/matrix.py new "Does posting at night raise saves on short videos?"
-python3 strawberry-matrix/scripts/matrix.py next
+```sh
+python3 ~/.strawberry-harness/strawberry-matrix/scripts/matrix.py new "Does posting at night raise saves on short videos?"
+python3 ~/.strawberry-harness/strawberry-matrix/scripts/matrix.py next
 ```
 
 ## Updates

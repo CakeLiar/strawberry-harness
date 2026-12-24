@@ -7,7 +7,7 @@
     update.py later          remind me later (1 day, then 2, then 7)
     update.py never          stop checking (update.py check always still works)
     update.py session on|off    check when an agent session starts
-    update.py install opencode|claude    used by install.sh
+    update.py install opencode|claude, update.py uninstall    used by install.sh
 
 `check` prints one of:
     UP_TO_DATE <commit>
@@ -172,6 +172,26 @@ def install(repo, apps):
     keep(c)
     if c.get("session") is not False:
         hooks(c, True)
+
+
+def uninstall(c):
+    """Take out what was installed. An installed copy with edits is kept as a backup."""
+    c.setdefault("prints", {})
+    hooks(c, False)
+    for dst, was in sorted(c["prints"].items()):
+        if not os.path.isdir(dst):
+            continue
+        if print_of(dst) != was:
+            safe = os.path.join(os.path.dirname(os.path.dirname(dst)), "skill-backups",
+                                "%s.%s" % (os.path.basename(dst), time.strftime("%Y%m%d%H%M%S")))
+            os.makedirs(os.path.dirname(safe), exist_ok=True)
+            os.rename(dst, safe)
+            print("Your edited copy is kept: %s" % safe)
+        else:
+            shutil.rmtree(dst)
+            print("Removed %s" % dst)
+    if os.path.exists(CONF):
+        os.remove(CONF)
 
 
 def trial(repo, new):
@@ -491,6 +511,8 @@ def main(argv):
             print("The check at session start is %s" % rest[0])
         elif cmd == "hook":
             hook(rest[0] if rest else "text")
+        elif cmd == "uninstall":
+            uninstall(c)
         elif cmd == "install" and rest:
             here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
             install(here, rest)
