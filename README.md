@@ -95,3 +95,7 @@ If you uploaded the skill to the Claude app as a file, it can't update itself. U
 ```
 pip install pytest && python3 -m pytest tests
 ```
+
+## License
+
+[MIT](LICENSE)
