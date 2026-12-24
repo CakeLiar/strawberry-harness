@@ -17,7 +17,8 @@ class Run:
         self.d, self.n = str(d), 0
 
     def __call__(self, *args, ok=True):
-        r = subprocess.run([PY, CLI] + list(args), cwd=self.d, capture_output=True, text=True)
+        r = subprocess.run([PY, CLI] + list(args), cwd=self.d, capture_output=True, text=True,
+                           env=dict(os.environ, STRAWBERRY_NO_UPDATE="1"))
         self.code, self.out = r.returncode, r.stdout + r.stderr
         assert "Traceback" not in self.out, self.out
         if ok:

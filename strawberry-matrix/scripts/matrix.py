@@ -170,6 +170,11 @@ def latest(st, names):
 # ------------------------------------------------------------------- commands
 
 def cmd_new(a):
+    # Only here: the rules never change in the middle of a project.
+    import update
+    if not os.environ.get("STRAWBERRY_UPDATED") and update.at_start():
+        os.environ["STRAWBERRY_UPDATED"] = "1"
+        os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
     slug = "-".join(w.lower() for w in C.words(a.question)[:6]) or "question"
     base, n = slug, 2
     while a.dir is None and os.path.exists(os.path.join(HOME, slug)):
@@ -185,6 +190,8 @@ def cmd_new(a):
           "definitions": [], "plain": [], "offers": {}, "pairs": {}, "effects": {},
           "decisions": [], "stopped": None, "notice": a.notice, "log": []}
     save(a, st, "opened")
+    if not os.environ.get("STRAWBERRY_NO_UPDATE"):
+        update.opened(folder(a))
     print("Opened %s\n" % folder(a))
     cmd_next(a)
 

@@ -44,13 +44,14 @@ Nothing disappears. A question that fell stays in the matrix, crossed out, with 
 
 ## Install
 
-Python 3.9 or later. Nothing else to install, and the scripts make no network calls.
+You need git and Python 3.9 or later. Nothing else.
 
 ```
-./install.sh opencode     # ~/.config/opencode/skills
-./install.sh claude       # ~/.claude/skills
-./install.sh both
+git clone https://github.com/CakeLiar/strawberry-harness.git ~/.strawberry-harness
+~/.strawberry-harness/install.sh both     # or: opencode, claude
 ```
+
+Keep the clone: updates are pulled into it, then copied to your agent apps.
 
 Then ask your agent to use `strawberry-matrix`, or drive it by hand:
 
@@ -58,6 +59,29 @@ Then ask your agent to use `strawberry-matrix`, or drive it by hand:
 python3 strawberry-matrix/scripts/matrix.py new "Does posting at night raise saves on short videos?"
 python3 strawberry-matrix/scripts/matrix.py next
 ```
+
+## Updates
+
+New commits on GitHub are looked for at two moments: when a session starts in your agent app, and when you open a new question. If there are any, your agent lists them and asks: update now, always, later, or never.
+
+```
+cd ~/.strawberry-harness/strawberry-matrix/scripts
+python3 update.py check       # anything new?
+python3 update.py apply       # pull it now
+python3 update.py auto on     # always pull without asking
+python3 update.py session off # no check at session start
+```
+
+- **Tested first.** The new version has to run on your machine before it replaces the old one.
+- **Not mid-project.** Automatic pulls wait while a project you touched in the last day is still open, so its rules don't change half way. You are told that they are waiting.
+- **Your edits are safe.** If you changed an installed copy, it is moved to `skill-backups/` first. A clone with unsaved changes or commits of its own is left alone.
+- **A failed check says so.** Being offline is never reported as being up to date.
+
+Updating runs code from this repository on your computer. With `auto on` you trust every future commit here, so leave it off if you would rather read them first. The update check is the only time the scripts use the network. To turn it off, run `update.py never`.
+
+**What the installer adds for the session check.** In Claude Code, one `SessionStart` entry in `~/.claude/settings.json`; your old file is copied to `~/.claude/skill-backups/` first. In OpenCode 2, one file: `~/.config/opencode/plugins/strawberry-update.js`. `update.py session off` removes both. If you delete one yourself, later updates won't put it back.
+
+If you uploaded the skill to the Claude app as a file, it can't update itself. Upload the new version instead.
 
 ## What it can't do
 
